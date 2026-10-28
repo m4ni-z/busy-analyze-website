@@ -319,7 +319,7 @@
           <label for="password">Password</label>
           <div class="password-wrapper">
             <input type="password" id="password" class="form-control-custom" placeholder="Enter your password" required>
-            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+            <button type="password-toggle" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
               <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
@@ -335,14 +335,8 @@
   </div>
 
   <script>
-    const loggedInUser = localStorage.getItem("activeUser");
-    if (loggedInUser === "SAIPAPOLOS") {
-      window.location.href = "../saipa-polos-dashboard";
-    } else if (loggedInUser === "administrator") {
-      window.location.href = "../administrator-dashboard";
-    } else if (loggedInUser === "GFK") {
-      window.location.href = "../ghaem-faraz-kousha-dashboard";
-    }
+    // Configuration of Google Apps Script Web App URL
+    const webAppUrl = "https://script.google.com/macros/s/AKfycbxOVXUshcp2K8wYTEz_qENYNrgb7Nq9-EBRLIALrStuB0c6ZB_q1EU6JmIUJlJc_GUvmw/exec";
 
     const body = document.body;
     const themeToggle = document.getElementById('themeToggle');
@@ -395,34 +389,44 @@
     const eyeOpenPath = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
     const eyeClosedPath = '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
 
-    passwordToggle.addEventListener('click', function () {
+    passwordToggle.addEventListener('click', function (e) {
+      e.preventDefault();
       const isVisible = passwordInput.type === 'text';
       passwordInput.type = isVisible ? 'password' : 'text';
       eyeIcon.innerHTML = isVisible ? eyeOpenPath : eyeClosedPath;
     });
 
+    // Handle form submission and verification via Google Sheets backend
     document.getElementById('loginForm').addEventListener('submit', function(e) {
       e.preventDefault();
       
       const user = document.getElementById('username').value.trim();
       const pass = document.getElementById('password').value;
       const errorMsg = document.getElementById('error-msg');
+      const loginBtn = document.querySelector('.login-btn');
 
-      if (user === "SAIPAPOLOS" && pass === "sp2026") {
-        localStorage.setItem("activeUser", "SAIPAPOLOS");
-        
-        window.location.href = "../saipa-polos-dashboard";
-      } else if (user === "administrator" && pass === "bz2026") {
-        localStorage.setItem("activeUser", "administrator");
-        
-        window.location.href = "../administrator-dashboard";
-      } else if (user === "GFK" && pass === "gfk2026") {
-        localStorage.setItem("activeUser", "GFK");
+      errorMsg.style.display = "none";
+      loginBtn.textContent = "Checking...";
+      loginBtn.disabled = true;
 
-        window.location.href = "../ghaem-faraz-kousha-dashboard";
-      } else {
-        errorMsg.style.display = "block";
-      }
+      fetch(`${webAppUrl}?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === "success") {
+            window.location.href = data.redirect;
+          } else {
+            errorMsg.style.display = "block";
+            loginBtn.textContent = "Login";
+            loginBtn.disabled = false;
+          }
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          errorMsg.textContent = "Connection Error!";
+          errorMsg.style.display = "block";
+          loginBtn.textContent = "Login";
+          loginBtn.disabled = false;
+        });
     });
   </script>
 
