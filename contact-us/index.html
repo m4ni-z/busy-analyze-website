@@ -40,29 +40,82 @@
 
     <div id="stageWrapper">
     <div id="stage">
-        <br><br><br><br><br><br><br><br>
+        <br><br><br><br>
+        <div class="page-title">
+            <h1>Get in Touch</h1>
+        </div>
+
         <div class="card-wrapper">
 
             <!--Telegram-->
-            <div class="social-card telegram">
+            <a class="social-card telegram" href="https://t.me/busyanalyze" target="_blank" rel="noopener noreferrer">
                 <div class="photo">
                     <img style="width:135px; height:135px;" src="../images/telegram.ico" alt="Telegram">
                 </div>
                 <div class="name">Telegram</div>
                 <div class="handle">@busyanalyze</div>
-                <a class="open-btn" href="https://t.me/busyanalyze">Open</a>
-            </div>
+            </a>
 
             <!--Gmail-->
-            <div class="social-card gmail">
+            <a class="social-card gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=busyanalyze@gmail.com" target="_blank" rel="noopener noreferrer">
                 <div class="photo">
                     <img style="width:150px; height:150px;" src="../images/gmail.ico" alt="Gmail">
                 </div>
                 <div class="name">Gmail</div>
                 <div class="handle">busyanalyze@gmail.com</div>
-                <a class="open-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=busyanalyze@gmail.com">Send Email</a>
-            </div>
+            </a>
 
+        </div>
+
+        <!--Contact form-->
+        <div class="contact-card">
+            <form id="contactForm" novalidate>
+                <div class="contact-grid">
+
+                    <div class="contact-col left">
+                        <div class="form-group">
+                            <label for="cname">Name</label>
+                            <input type="text" id="cname" name="name" class="form-control-custom" placeholder="Enter your name" required autocomplete="name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cemail">Email</label>
+                            <input type="email" id="cemail" name="email" class="form-control-custom" placeholder="Enter your email" required autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cphone">Phone Number <span class="optional">(optional)</span></label>
+                            <div class="phone-field">
+                                <button type="button" class="phone-code" id="phoneCodeBtn" data-code="+98" aria-haspopup="listbox" aria-expanded="false" aria-label="Country dial code">
+                                    <span id="phoneCodeText">+98</span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                                </button>
+
+                                <input type="tel" id="cphone" name="phone" class="form-control-custom" placeholder="Phone number" autocomplete="tel-national" inputmode="tel" maxlength="30">
+
+                                <div class="phone-list" id="phoneList">
+                                    <input type="text" class="phone-search" id="phoneSearch" placeholder="Search country" aria-label="Search country" autocomplete="off">
+                                    <ul class="phone-options" id="phoneOptions" role="listbox" aria-label="Countries"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-col right">
+                        <div class="form-group grow">
+                            <label for="cmessage">Message</label>
+                            <textarea id="cmessage" name="message" class="form-control-custom" placeholder="Write your message here" required></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Spam trap: real users never see or fill this field -->
+                <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <button type="submit" class="send-btn" id="sendBtn">Send Message</button>
+                <div id="form-status" role="status" aria-live="polite"></div>
+            </form>
         </div>
     </div>
     </div>
